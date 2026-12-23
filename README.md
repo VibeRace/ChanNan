@@ -34,7 +34,7 @@ npm test
 | `web/js/hinh.js` | Hình vẽ và căn phòng, dùng chung cho SVG và Canvas |
 | `web/js/anh.js` | Vẽ ảnh bằng Canvas |
 | `web/js/hieu-ung.js` | Pháo giấy, rung máy; tôn trọng “Giảm chuyển động” |
-| `web/js/an-toan.js` | Nhận ra câu nói về tự hại trong ô tự ghi; danh sách từ rộng hơn bản ở Chán Đú, Chán Tết, Chán Việc, Chán Học |
+| `web/js/an-toan.js` | Nhận ra câu nói về tự hại trong ô tự ghi; cùng danh sách từ với Chán Đú, Chán Tết, Chán Việc, Chán Học |
 | `web/js/app.js` | Giao diện |
 
 ## Góp nội dung

@@ -63,6 +63,6 @@ test('sổ cũ không làm trang nhắc “mấy lần gần đây”', () => {
 });
 test('nhận ra câu nói về tự hại ở ô tự ghi; việc gợi ý sẵn không bị bắt nhầm', () => {
   for (const s of ['không muốn sống nữa', 'khong muon song nua', 'Tự Tử', 'muốn biến mất', 'chết cho xong', 'làm đau bản thân', 'muon lam hai minh', 'ngủ luôn không dậy nữa', 'không còn lý do để sống']) assert.ok(nguyHiem(s), s);
-  for (const v of VIEC) assert.ok(!nguyHiem(v.viec), v.viec);
+  for (const v of [...VIEC.map((x) => x.viec), 'Sáng ngủ mãi không dậy nổi']) assert.ok(!nguyHiem(v), v);
   for (const so of ['111', '113', '115', '096 306 1414']) assert.ok(LOI_DUNG.includes(so), so);
 });
