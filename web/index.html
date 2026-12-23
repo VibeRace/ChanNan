@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Trang không được phép gửi dữ liệu đi đâu: connect-src 'none'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Chán Nản: vì sao mình cứ ì ra?</title>
+<link rel="canonical" href="https://viberace.github.io/ChanNan/">
+<meta name="description" content="Vì sao người ta chán nản và trì trệ, giải thích dễ hiểu và có dẫn nghiên cứu. Tìm chỗ mình đang kẹt, rồi nhích một việc nhỏ vừa sức. Không cài đặt, không gửi dữ liệu đi đâu.">
+<meta property="og:title" content="Vì sao mình cứ ì ra thế này?">
+<meta property="og:description" content="Tìm chỗ đang kẹt, rồi nhích một việc nhỏ vừa sức.">
+<meta property="og:url" content="https://viberace.github.io/ChanNan/">
+<meta property="og:image" content="https://viberace.github.io/ChanNan/mau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Một người quấn chăn ngồi trên ghế, rèm cửa đã mở một nửa">
+<meta property="og:site_name" content="Chán Nản">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f5478">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="khung dau">
+    <a class="ten" href="#vi-sao"><img src="icon.svg" alt="" width="30" height="30">Chán Nản</a>
+    <nav aria-label="Trang"><a id="tab-sao" href="#vi-sao">Vì sao</a><a id="tab-ket" href="#cho-ket">Chỗ kẹt</a><a id="tab-nhich" href="#nhich">Nhích</a><a id="tab-nguoi" href="#can-nguoi">Cần người</a></nav>
+  </div>
+</header>
+
+<main class="khung">
+  <section id="trang-sao">
+    <div class="canh"><div id="phong-dau"></div></div>
+    <h1>Vì sao mình cứ ì ra thế này?</h1>
+    <p class="dan">Chán nản kéo dài thường chạy thành một vòng lặp. Tin vui là vòng lặp cắt được, và nên cắt ở chỗ nhỏ nhất.</p>
+    <div class="hai-nut"><a class="nut chinh to" href="#cho-ket">Tìm chỗ kẹt</a><a class="nut to" href="#nhich">Nhích ngay</a></div>
+
+    <h2 class="muc-lon">Vòng lặp chạy thế nào</h2>
+    <p class="mo">Bấm vào từng chặng để xem chuyện gì xảy ra và cắt ra sao.</p>
+    <div id="vong" role="group" aria-label="Bốn chặng của vòng lặp"></div>
+    <div id="vong-noi" class="the" aria-live="polite"><p id="vong-y"></p><p class="cat"><b>Cắt ở đây:</b> <span id="vong-cat"></span></p></div>
+    <button id="khoe-vong" class="nut" type="button">Lưu ảnh vòng lặp để gửi bạn bè</button>
+
+    <h2 class="muc-lon">Ba điều hay bị hiểu lầm</h2>
+    <div id="hieu-lam"></div>
+  </section>
+
+  <section id="trang-ket" hidden>
+    <form id="f-ket">
+      <h1>Mình đang kẹt ở đâu?</h1>
+      <p class="mo">Đánh dấu những điều đúng với bạn trong khoảng hai tuần nay. Câu trả lời không được lưu lại.</p>
+      <div id="dau-hieu" class="the"></div>
+      <fieldset class="the"><legend>Hai câu hỏi thật</legend>
+        <label class="gat"><input id="lau" type="checkbox"><span>Buồn hoặc mất hứng gần như cả ngày, hầu như ngày nào cũng vậy, đã từ hai tuần trở lên</span></label>
+        <label class="gat"><input id="nguy" type="checkbox"><span>Có lúc nghĩ tới việc làm đau mình, hoặc không muốn sống nữa</span></label>
+      </fieldset>
+      <button class="nut chinh to" type="submit">Xem chỗ kẹt</button>
+    </form>
+    <div id="kq" hidden>
+      <h1 id="kq-tua" tabindex="-1"></h1>
+      <div id="kq-than"></div>
+      <div class="hai-nut"><a id="kq-nhich" class="nut chinh" href="#nhich">Nhích ngay</a><button id="kq-lai" class="nut" type="button">Làm lại</button></div>
+    </div>
+    <div id="ca-tam"><h2 class="muc-lon">Cả tám chỗ kẹt hay gặp</h2><div id="tam-ds"></div></div>
+  </section>
+
+  <section id="trang-nhich" hidden>
+    <h1>Nhích một chút</h1>
+    <div class="canh"><div id="phong-nhich"></div><p id="phong-noi"></p></div>
+    <form id="n-chon">
+      <fieldset><legend>Trong người còn bao nhiêu pin?</legend><div id="n-pin" class="chon ba"></div></fieldset>
+      <div class="the viec"><div id="n-hinh"></div><div aria-live="polite"><p id="n-viec"></p><p id="n-phut" class="mo"></p></div></div>
+      <div class="hai-nut"><button class="nut chinh to" type="submit">Làm việc này</button><button id="n-khac" class="nut to" type="button">Việc khác</button></div>
+      <details><summary>Tự ghi việc của mình</summary><div class="ghep"><label class="an" for="n-tu">Việc nhỏ của bạn</label><input id="n-tu" type="text" maxlength="60" autocomplete="off" placeholder="vd: Tưới cái cây ngoài ban công"><button id="n-dung" class="nut" type="button">Dùng</button></div></details>
+    </form>
+    <div id="n-lam" class="the" hidden>
+      <p class="mo">Đang làm</p><h2 id="n-dang" tabindex="-1"></h2>
+      <fieldset><legend>Ngay lúc này thấy sao? <span class="mo">(tùy chọn)</span></legend><div id="n-truoc" class="chon nam"></div></fieldset>
+      <button id="n-xong" class="nut chinh to" type="button">Xong rồi</button>
+      <button id="n-thoi" class="nut" type="button">Thôi, để việc khác</button>
+    </div>
+    <div id="n-sau" class="the" hidden>
+      <h2 id="n-sau-tua" tabindex="-1">Đã nhích!</h2>
+      <fieldset><legend>Giờ thấy sao? <span class="mo">(tùy chọn)</span></legend><div id="n-cam" class="chon nam"></div></fieldset>
+      <p id="n-loi" class="mo" aria-live="polite">Chưa thấy khá hơn cũng bình thường. Cảm giác thường tới sau việc làm một đoạn.</p>
+      <button id="n-phieu" class="nut chinh to" type="button">Nhận phiếu đã nhích</button>
+      <div class="hai-nut"><button id="n-tiep" class="nut" type="button">Nhích tiếp</button><button id="n-nghi" class="nut" type="button">Đủ rồi, nghỉ</button></div>
+    </div>
+    <p id="n-nang" class="that-long" hidden>Mấy lần gần đây làm xong bạn vẫn thấy nặng. Điều đó không có nghĩa là bạn làm sai. Có thể đã tới lúc cần thêm một người: xem trang <a href="#can-nguoi">Cần người</a>.</p>
+    <div id="so" hidden><h2 class="muc-lon">Sổ nhích</h2><p id="so-tot"></p><ul id="so-ds"></ul><p class="mo nho">Sổ chỉ nằm trong trình duyệt này. Không đếm chuỗi ngày, bỏ bao lâu quay lại cũng được.</p><button id="xoa" class="nut" type="button">Xóa sổ</button></div>
+  </section>
+
+  <section id="trang-nguoi" hidden>
+    <h1>Khi nào cần thêm một người?</h1>
+    <p class="dan">Tự nhích giúp được nhiều chuyện, nhưng không phải mọi chuyện. Nhờ người khác cũng là một cách cắt vòng lặp.</p>
+    <div class="the"><h2>Nên gặp bác sĩ khi</h2><ul>
+      <li>Buồn hoặc mất hứng gần như cả ngày, hầu như ngày nào cũng vậy, đã từ hai tuần.</li>
+      <li>Ăn, ngủ, đi học hay đi làm bị ảnh hưởng rõ.</li>
+      <li>Mệt kéo dài dù đã nghỉ. Thiếu máu, bệnh tuyến giáp hay thuốc đang uống cũng có thể gây mệt, nên khám để biết.</li>
+      <li>Phải uống rượu bia hoặc dùng chất gì đó mới chịu nổi một ngày.</li>
+    </ul><p class="mo">Trầm cảm là bệnh chữa được. Bạn có thể bắt đầu ở khoa tâm thần, khoa tâm lý của bệnh viện, hoặc một bác sĩ đa khoa mình tin.</p></div>
+    <div class="that-long"><h2>Cần ngay bây giờ</h2><p>Đang nghĩ tới việc làm đau mình thì đừng ở một mình. Gọi người bạn tin, hoặc:</p>
+      <ul class="so-goi"><li><a href="tel:113">113</a> hoặc <a href="tel:115">115</a><span>Đang nguy cấp</span></li><li><a href="tel:0963061414">096 306 1414</a><span>Đường dây Ngày Mai, 13:00–20:30, thứ Tư đến Chủ nhật</span></li><li><a href="tel:111">111</a><span>Dành cho trẻ em, miễn phí cả ngày lẫn đêm</span></li></ul></div>
+    <div class="the"><h2>Khó mở lời? Chép một câu</h2><div id="mo-loi"></div></div>
+    <div class="the"><h2>Người quen của bạn đang ì ra</h2><div class="nen-dung"><div><h3>Nên</h3><ul><li>Rủ cụ thể: “Bốn giờ mình qua, đi bộ một vòng nhé.”</li><li>Ngồi cùng, không cần nói gì hay.</li><li>Hỏi thẳng nếu lo: “Có khi nào bạn nghĩ tới việc tự làm đau mình không?” Hỏi như vậy không làm người ta nghĩ thêm (<a href="https://doi.org/10.1017/S0033291714001299" target="_blank" rel="noopener noreferrer">Dazzi và cộng sự, 2014</a>).</li></ul></div><div><h3>Đừng</h3><ul><li>“Cố lên, có gì đâu mà buồn.”</li><li>Kể người khác khổ hơn.</li><li>Hứa giữ kín khi tính mạng đang nguy hiểm.</li></ul></div></div></div>
+  </section>
+
+  <section id="hoi-dap" aria-labelledby="hd-tua">
+    <h2 id="hd-tua">Hỏi đáp</h2>
+    <details><summary>Trang này có chẩn đoán trầm cảm không?</summary><p>Không. Phần “Chỗ kẹt” chỉ đếm dấu hiệu bạn chọn để gợi ý đọc gì trước, chưa được kiểm chứng như một bài trắc nghiệm y khoa. Chỉ bác sĩ hoặc chuyên gia tâm lý mới chẩn đoán được.</p></details>
+    <details><summary>Lấy thông tin ở đâu?</summary><p>Từ các nghiên cứu dưới đây, kèm ghi chú bằng chứng tới đâu. Phần gợi ý việc nhỏ là do trang tự soạn theo hướng của các nghiên cứu này, chưa được thử nghiệm riêng.</p><ul id="nguon"></ul></details>
+    <details><summary>Vì sao bắt đầu bằng việc nhỏ xíu?</summary><p>Vì lúc chán, phần khó nhất là bắt đầu. Việc vừa sức thì dễ làm xong, và mỗi việc làm xong đưa lại một chút ý nghĩa cho ngày hôm đó.</p></details>
+    <details><summary>Dữ liệu của tôi đi đâu?</summary><p>Không đi đâu cả. Trang tự chặn mọi kết nối gửi dữ liệu ra ngoài. Câu trả lời ở “Chỗ kẹt” không được lưu. Sổ nhích nằm trong trình duyệt này, xóa được bất cứ lúc nào. Không có tài khoản, quảng cáo hay công cụ đếm lượt xem. Trang đặt trên GitHub Pages, nên GitHub vẫn thấy địa chỉ IP khi bạn mở trang.</p></details>
+    <details><summary>Ai làm trang này?</summary><p><a href="https://viberace.github.io/">VibeRace</a>, chuỗi mini-app nhỏ làm cùng AI: miễn phí, riêng tư, không ép ai chạy đua. Người làm trang không phải bác sĩ. Thấy chỗ nào sai, xin báo tại <a href="https://github.com/VibeRace/ChanNan/issues">GitHub</a>.</p></details>
+  </section>
+
+  <footer class="mo nho">
+    <p>Thông tin chung, không thay lời khuyên của bác sĩ.</p>
+    <p>Chán Nản 1.0 · <a href="https://viberace.github.io/">VibeRace</a> · <a href="https://github.com/VibeRace/ChanNan">Mã nguồn</a> · Giấy phép MIT</p>
+  </footer>
+</main>
+
+<dialog id="hop-anh" aria-labelledby="hop-anh-tua"><h2 id="hop-anh-tua" tabindex="-1"></h2><div id="hop-anh-than"></div><button class="nut" type="button" data-dong>Đóng</button></dialog>
+<div id="bao" role="status" hidden></div>
+<noscript><p class="khung">Trang này cần JavaScript để chạy.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { LOI_DUNG, nguyHiem } from '../web/js/an-toan.js';
+import { HIEU_LAM, KET, NGUON, VONG, timKet } from '../web/js/ket.js';
+import { LOAI, NOI_REM, PIN, VIEC, docSo, goiY, gon, khoaNgay, mucRem, nhinLai, them } from '../web/js/nhich.js';
+import { HINH, HINH_LOAI, phong } from '../web/js/hinh.js';
+
+test('chỗ kẹt: nhiều dấu hiệu hơn đứng trước, tối đa hai, còn lại vẫn được nhắc tên', () => {
+  const r = timKet(['pin-0', 'le-0', 'le-1', 'trach-1']);
+  assert.deepEqual([r.muc, r.ket.map((k) => k.id), r.con], ['co', ['le', 'pin'], ['Tự trách quá tay']]);
+  assert.deepEqual(timKet(KET.flatMap((k) => [`${k.id}-0`, `${k.id}-1`])).ket.length, 2);
+  assert.deepEqual([timKet([]).muc, timKet([], { lau: true }).lau, timKet(['la-0', 'pin-9']).muc], ['trong', true, 'trong']);
+});
+test('có ý nghĩ tự hại thì không ra chỗ kẹt nào, chỉ dừng lại', () => {
+  assert.deepEqual(timKet(['pin-0', 'ne-1'], { lau: true, nguy: true }), { muc: 'dung' });
+});
+test('mỗi chỗ kẹt đủ dấu hiệu, việc nhỏ, việc tuần, hình và nguồn; nguồn nào cũng có ghi chú bằng chứng', () => {
+  assert.equal(KET.length, 8); assert.equal(new Set(KET.map((k) => k.id)).size, 8); assert.equal(VONG.length, 4);
+  for (const k of KET) { assert.equal(k.dau.length, 2); assert.ok(k.vi && k.nam && k.tuan && HINH[k.hinh], k.id); assert.ok(k.nguon.length); for (const n of k.nguon) assert.ok(NGUON[n], n); }
+  for (const n of Object.values(NGUON)) { assert.match(n.link, /^https:\/\/doi\.org\/10\.\d{4,}\//); assert.ok(n.ten && n.y && n.chac); }
+  for (const x of HIEU_LAM) assert.ok(NGUON[x[2]]);
+});
+test('việc nhỏ: mức nào cũng đủ loại, pin càng ít việc càng ngắn, đi hết mới lặp', () => {
+  assert.equal(new Set(VIEC.map((v) => v.viec)).size, VIEC.length);
+  for (const { id } of PIN) {
+    const ds = VIEC.filter((v) => v.pin === Number(id)); assert.ok(ds.length >= 10); assert.deepEqual([...new Set(ds.map((v) => v.loai))].sort(), ['ngoai', 'nguoi', 'nha', 'than', 'vui']);
+    assert.equal(new Set(ds.map((_, i) => goiY(id, i))).size, ds.length); assert.ok(goiY(id, -3) && goiY(id, 999));
+  }
+  assert.ok(VIEC.every((v) => v.phut <= [0, 5, 15, 20][v.pin] && gon(v.viec) === v.viec));
+  for (const l of Object.keys(LOAI)) assert.ok(HINH[HINH_LOAI[l]], l);
+});
+test('sổ: mục hỏng bị bỏ, giữ tối đa 200, sổ hỏng thì thành rỗng', () => {
+  const m = { ngay: '2026-12-23', viec: 'Rửa bát', loai: 'nha', truoc: 2, sau: 0 };
+  assert.deepEqual(docSo(JSON.stringify([m, null, { ...m, loai: 'toString' }, { ...m, sau: 9 }, { ...m, ngay: 'x' }, { ...m, viec: 5 }])), [m]);
+  for (const x of [null, '', '{', '{}', '5']) assert.deepEqual(docSo(x), []);
+  assert.equal(them(Array(200).fill(m), { ...m, viec: 'mới' }).length, 200); assert.equal(gon('  ợ  '.repeat(80)).length <= 60, true);
+});
+test('rèm mở theo số việc hôm nay, tối đa bốn, sang ngày thì đóng lại mà không trách', () => {
+  const now = new Date(2026, 11, 23, 23, 50), m = { ngay: khoaNgay(now) };
+  assert.deepEqual([0, 1, 3, 4, 9].map((n) => mucRem(Array(n).fill(m), now)), [0, 1, 3, 4, 4]);
+  assert.equal(mucRem([m, m], new Date(2026, 11, 24, 0, 1)), 0); assert.equal(NOI_REM.length, 5);
+  for (let t = 0; t < 5; t++) for (const x of phong(t)) assert.doesNotMatch(`${x[0]}${x[1]}`, /undefined|NaN/);
+});
+test('nhìn lại: chỉ kết luận khi đủ lần ghi; năm lần liền vẫn nặng thì gợi ý tìm người', () => {
+  const m = (loai, truoc, sau) => ({ ngay: '2026-12-23', viec: 'x', loai, truoc, sau });
+  assert.equal(nhinLai([m('nha', 1, 5)]).tot, null);
+  assert.equal(nhinLai([m('nha', 2, 3), m('ngoai', 2, 4), m('ngoai', 1, 4), m('nha', 2, 2)]).tot.loai, 'ngoai');
+  assert.equal(nhinLai([m('nha', 3, 2), m('nha', 3, 3), m('nha', 3, 2)]).tot, null);
+  assert.equal(nhinLai(Array(5).fill(m('nha', 0, 2))).nang, true); assert.equal(nhinLai([...Array(4).fill(m('nha', 1, 1)), m('vui', 1, 3)]).nang, false);
+});
+test('nhận ra câu nói về tự hại ở ô tự ghi; việc gợi ý sẵn không bị bắt nhầm', () => {
+  for (const s of ['không muốn sống nữa', 'khong muon song nua', 'Tự Tử', 'muốn biến mất', 'chết cho xong']) assert.ok(nguyHiem(s), s);
+  for (const v of VIEC) assert.ok(!nguyHiem(v.viec), v.viec);
+  for (const so of ['111', '113', '115', '096 306 1414']) assert.ok(LOI_DUNG.includes(so), so);
+});
