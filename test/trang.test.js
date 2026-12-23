@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { xuongDong } from '../web/js/anh.js';
 import { HINH } from '../web/js/hinh.js';
 import { LOI_DUNG } from '../web/js/an-toan.js';
@@ -48,7 +48,14 @@ test('trang Cần người và lời nhắn có cùng số và cùng giờ', () 
 
 test('[hidden] thắng mọi kiểu hiển thị, để màn hình lời nhắn không lẫn nội dung khác', () => { assert.match(doc('style.css'), /\[hidden\]\s*\{\s*display:\s*none\s*!important/); });
 
+test('gửi lại khi đang ở sẵn màn hình kết quả vẫn ra kết quả', () => { assert.doesNotMatch(app, /[^=]location\.hash = '#/); assert.match(app, /toi\('#ket-qua'\)/); });
+
+test('mọi module đều được tải trước, để trang hiện sớm hơn một lượt', () => {
+  const truoc = [...html.matchAll(/modulepreload" href="js\/([^"]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(truoc, readdirSync(new URL('../web/js/', import.meta.url)).filter((f) => f.endsWith('.js') && f !== 'app.js').sort());
+});
+
 test('nói rõ không chẩn đoán, và câu trả lời ở Chỗ kẹt không bị lưu', () => {
   assert.match(html, /không thay lời khuyên của bác sĩ/); assert.match(html, /Chỉ bác sĩ hoặc chuyên gia tâm lý mới chẩn đoán được/);
-  assert.deepEqual([...app.matchAll(/ghi\((K_\w+)/g)].map((m) => m[1]), ['K_SO']);
+  assert.deepEqual([...app.matchAll(/ghi\((K_\w+)/g)].map((m) => m[1]), ['K_SO', 'K_DANG'].sort().reverse());
 });

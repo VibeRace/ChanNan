@@ -23,6 +23,12 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/an-toan.js">
+<link rel="modulepreload" href="js/ket.js">
+<link rel="modulepreload" href="js/nhich.js">
+<link rel="modulepreload" href="js/hinh.js">
+<link rel="modulepreload" href="js/hieu-ung.js">
+<link rel="modulepreload" href="js/anh.js">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -51,13 +57,14 @@
   </section>
 
   <section id="trang-ket" hidden>
-    <form id="f-ket">
+    <form id="f-ket" autocomplete="off">
       <h1>Mình đang kẹt ở đâu?</h1>
-      <p class="mo">Đánh dấu những điều đúng với bạn trong khoảng hai tuần nay. Câu trả lời không được lưu lại.</p>
-      <div id="dau-hieu" class="the"></div>
+      <p id="ket-y" class="mo">Đánh dấu những điều đúng với bạn trong khoảng hai tuần nay. Câu trả lời không được lưu lại.</p>
+      <div id="dau-hieu" class="the" role="group" aria-labelledby="ket-y"></div>
       <fieldset class="the"><legend>Hai câu hỏi thật</legend>
         <label class="gat"><input id="lau" type="checkbox"><span>Buồn hoặc mất hứng gần như cả ngày, hầu như ngày nào cũng vậy, đã từ hai tuần trở lên</span></label>
         <label class="gat"><input id="nguy" type="checkbox"><span>Có lúc nghĩ tới việc làm đau mình, hoặc không muốn sống nữa</span></label>
+        <div id="nguy-noi" role="status"></div>
       </fieldset>
       <button class="nut chinh to" type="submit">Xem chỗ kẹt</button>
     </form>
@@ -98,14 +105,14 @@
   <section id="trang-nguoi" hidden>
     <h1>Khi nào cần thêm một người?</h1>
     <p class="dan">Tự nhích giúp được nhiều chuyện, nhưng không phải mọi chuyện. Nhờ người khác cũng là một cách cắt vòng lặp.</p>
+    <div class="that-long"><h2>Cần ngay bây giờ</h2><p>Đang nghĩ tới việc làm đau mình thì đừng ở một mình. Gọi người bạn tin, hoặc:</p>
+      <ul class="so-goi"><li><a href="tel:113">113</a> hoặc <a href="tel:115">115</a><span>Đang nguy cấp</span></li><li><a href="tel:0963061414">096 306 1414</a><span>Đường dây Ngày Mai, 13:00–20:30, thứ Tư đến Chủ nhật</span></li><li><a href="tel:111">111</a><span>Dành cho trẻ em, miễn phí cả ngày lẫn đêm</span></li></ul></div>
     <div class="the"><h2>Nên gặp bác sĩ khi</h2><ul>
       <li>Buồn hoặc mất hứng gần như cả ngày, hầu như ngày nào cũng vậy, đã từ hai tuần.</li>
       <li>Ăn, ngủ, đi học hay đi làm bị ảnh hưởng rõ.</li>
       <li>Mệt kéo dài dù đã nghỉ. Thiếu máu, bệnh tuyến giáp hay thuốc đang uống cũng có thể gây mệt, nên khám để biết.</li>
       <li>Phải uống rượu bia hoặc dùng chất gì đó mới chịu nổi một ngày.</li>
-    </ul><p class="mo">Trầm cảm là bệnh chữa được. Bạn có thể bắt đầu ở khoa tâm thần, khoa tâm lý của bệnh viện, hoặc một bác sĩ đa khoa mình tin.</p></div>
-    <div class="that-long"><h2>Cần ngay bây giờ</h2><p>Đang nghĩ tới việc làm đau mình thì đừng ở một mình. Gọi người bạn tin, hoặc:</p>
-      <ul class="so-goi"><li><a href="tel:113">113</a> hoặc <a href="tel:115">115</a><span>Đang nguy cấp</span></li><li><a href="tel:0963061414">096 306 1414</a><span>Đường dây Ngày Mai, 13:00–20:30, thứ Tư đến Chủ nhật</span></li><li><a href="tel:111">111</a><span>Dành cho trẻ em, miễn phí cả ngày lẫn đêm</span></li></ul></div>
+    </ul><p class="mo">Trầm cảm có cách điều trị. Bạn có thể bắt đầu ở khoa tâm thần, khoa tâm lý của bệnh viện, hoặc một bác sĩ đa khoa mình tin.</p><p id="nguon-lau" class="mo nho"></p></div>
     <div class="the"><h2>Khó mở lời? Chép một câu</h2><div id="mo-loi"></div></div>
     <div class="the"><h2>Người quen của bạn đang ì ra</h2><div class="nen-dung"><div><h3>Nên</h3><ul><li>Rủ cụ thể: “Bốn giờ mình qua, đi bộ một vòng nhé.”</li><li>Ngồi cùng, không cần nói gì hay.</li><li>Hỏi thẳng nếu lo: “Có khi nào bạn nghĩ tới việc tự làm đau mình không?” Hỏi như vậy không làm người ta nghĩ thêm (<a href="https://doi.org/10.1017/S0033291714001299" target="_blank" rel="noopener noreferrer">Dazzi và cộng sự, 2014</a>).</li></ul></div><div><h3>Đừng</h3><ul><li>“Cố lên, có gì đâu mà buồn.”</li><li>Kể người khác khổ hơn.</li><li>Hứa giữ kín khi tính mạng đang nguy hiểm.</li></ul></div></div></div>
   </section>
@@ -113,15 +120,15 @@
   <section id="hoi-dap" aria-labelledby="hd-tua">
     <h2 id="hd-tua">Hỏi đáp</h2>
     <details><summary>Trang này có chẩn đoán trầm cảm không?</summary><p>Không. Phần “Chỗ kẹt” chỉ đếm dấu hiệu bạn chọn để gợi ý đọc gì trước, chưa được kiểm chứng như một bài trắc nghiệm y khoa. Chỉ bác sĩ hoặc chuyên gia tâm lý mới chẩn đoán được.</p></details>
-    <details><summary>Lấy thông tin ở đâu?</summary><p>Từ các nghiên cứu dưới đây, kèm ghi chú bằng chứng tới đâu. Phần gợi ý việc nhỏ là do trang tự soạn theo hướng của các nghiên cứu này, chưa được thử nghiệm riêng.</p><ul id="nguon"></ul></details>
+    <details><summary>Lấy thông tin ở đâu?</summary><p>Từ các nguồn dưới đây, kèm ghi chú bằng chứng tới đâu. Người làm trang đọc bản tóm tắt của các nghiên cứu, chưa đọc toàn văn. Phần gợi ý việc nhỏ là do trang tự soạn theo hướng của các nghiên cứu này, chưa được thử nghiệm riêng.</p><ul id="nguon"></ul></details>
     <details><summary>Vì sao bắt đầu bằng việc nhỏ xíu?</summary><p>Vì lúc chán, phần khó nhất là bắt đầu. Việc vừa sức thì dễ làm xong, và mỗi việc làm xong đưa lại một chút ý nghĩa cho ngày hôm đó.</p></details>
-    <details><summary>Dữ liệu của tôi đi đâu?</summary><p>Không đi đâu cả. Trang tự chặn mọi kết nối gửi dữ liệu ra ngoài. Câu trả lời ở “Chỗ kẹt” không được lưu. Sổ nhích nằm trong trình duyệt này, xóa được bất cứ lúc nào. Không có tài khoản, quảng cáo hay công cụ đếm lượt xem. Trang đặt trên GitHub Pages, nên GitHub vẫn thấy địa chỉ IP khi bạn mở trang.</p></details>
+    <details><summary>Dữ liệu của tôi đi đâu?</summary><p>Không đi đâu cả. Trang tự chặn mọi kết nối gửi dữ liệu ra ngoài. Câu trả lời ở “Chỗ kẹt” không được lưu. Sổ nhích và việc đang làm dở nằm trong trình duyệt này, xóa được bất cứ lúc nào. Không có tài khoản, quảng cáo hay công cụ đếm lượt xem. Trang đặt trên GitHub Pages, nên GitHub vẫn thấy địa chỉ IP khi bạn mở trang.</p></details>
     <details><summary>Ai làm trang này?</summary><p><a href="https://viberace.github.io/">VibeRace</a>, chuỗi mini-app nhỏ làm cùng AI: miễn phí, riêng tư, không ép ai chạy đua. Người làm trang không phải bác sĩ. Thấy chỗ nào sai, xin báo tại <a href="https://github.com/VibeRace/ChanNan/issues">GitHub</a>.</p></details>
   </section>
 
   <footer class="mo nho">
     <p>Thông tin chung, không thay lời khuyên của bác sĩ.</p>
-    <p>Chán Nản 1.0 · <a href="https://viberace.github.io/">VibeRace</a> · <a href="https://github.com/VibeRace/ChanNan">Mã nguồn</a> · Giấy phép MIT</p>
+    <p>Chán Nản 1.1 · <a href="https://viberace.github.io/">VibeRace</a> · <a href="https://github.com/VibeRace/ChanNan">Mã nguồn</a> · Giấy phép MIT</p>
   </footer>
 </main>
 

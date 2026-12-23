@@ -27,16 +27,24 @@ export function docSo(text) {
   return (Array.isArray(t) ? t : []).filter((x) => x && /^\d{4}-\d\d-\d\d$/.test(x.ngay) && typeof x.viec === 'string' && Object.hasOwn(LOAI, x.loai) && laDiem(x.truoc) && laDiem(x.sau))
     .slice(-TOI_DA).map((x) => ({ ngay: x.ngay, viec: gon(x.viec), loai: x.loai, truoc: x.truoc, sau: x.sau }));
 }
+const HAN_DANG = 12 * 3_600_000;
+/** Việc đang làm dở, để điện thoại có tải lại trang lúc người dùng đi bộ thì vẫn còn. Quá 12 giờ hoặc hỏng thì bỏ. */
+export function docDang(text, bayGio) {
+  let x; try { x = JSON.parse(text ?? 'null'); } catch { return null; }
+  if (!x || typeof x.viec !== 'string' || !gon(x.viec) || !Object.hasOwn(LOAI, x.loai) || !laDiem(x.truoc) || !(Math.abs(bayGio - x.luc) < HAN_DANG)) return null;
+  return { viec: gon(x.viec), loai: x.loai, truoc: x.truoc, luc: x.luc };
+}
 export const them = (so, x) => [...so, x].slice(-TOI_DA);
 /** Rèm mở tới đâu: 0 tới 4 theo số việc hôm nay. Ngày mới bắt đầu lại, không đếm chuỗi. */
 export const mucRem = (so, now) => Math.min(4, so.filter((x) => x.ngay === khoaNgay(now)).length);
 export const NOI_REM = ['Rèm còn đóng. Không sao, chưa có gì muộn cả.', 'Một khe sáng. Vậy là đã nhúc nhích.', 'Rèm mở một nửa rồi.', 'Phòng sáng lên thấy rõ.', 'Rèm mở hết. Phần còn lại của ngày cứ thong thả.'];
 
-/** Loại việc giúp nhẹ hơn nhiều nhất, từ ba lần ghi đủ trước–sau trở lên. `nang`: năm lần gần nhất làm xong vẫn nặng. */
-export function nhinLai(so) {
+/** Loại việc giúp nhẹ hơn nhiều nhất, từ ba lần ghi đủ trước–sau trở lên. `nang`: trong hai tuần nay, năm lần gần nhất làm xong vẫn nặng. */
+export function nhinLai(so, now) {
+  const moc = khoaNgay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 14));
   const du = so.filter((x) => x.truoc && x.sau), nhom = {};
   for (const x of du) (nhom[x.loai] ??= []).push(x.sau - x.truoc);
   const ds = Object.entries(nhom).filter(([, d]) => d.length >= 2).map(([loai, d]) => ({ loai, lan: d.length, tb: d.reduce((a, b) => a + b, 0) / d.length })).sort((a, b) => b.tb - a.tb);
-  const cuoi = so.filter((x) => x.sau).slice(-5);
+  const cuoi = so.filter((x) => x.sau && x.ngay >= moc).slice(-5);
   return { du: du.length, tot: du.length >= 3 && ds[0]?.tb > 0 ? ds[0] : null, nang: cuoi.length === 5 && cuoi.every((x) => x.sau <= 2) };
 }

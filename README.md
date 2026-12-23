@@ -7,7 +7,7 @@
 - **Nhích:** chọn mức pin, nhận một việc nhỏ vừa sức. Làm xong một việc thì rèm cửa mở thêm một chút. Ghi cảm giác trước và sau để biết loại việc nào hợp với mình.
 - **Cần người:** khi nào nên gặp bác sĩ, số hỗ trợ, câu mẫu để mở lời.
 
-Dùng tại **https://viberace.github.io/ChanNan/**. Không cài đặt, không tài khoản. Câu trả lời ở Chỗ kẹt không được lưu, sổ nhích chỉ nằm trong trình duyệt.
+Dùng tại **https://viberace.github.io/ChanNan/**. Không cài đặt, không tài khoản. Câu trả lời ở Chỗ kẹt không được lưu, sổ nhích và việc đang làm dở chỉ nằm trong trình duyệt.
 
 > Thông tin chung, không chẩn đoán và không thay lời khuyên của bác sĩ. Người làm trang không phải bác sĩ.
 
@@ -30,11 +30,11 @@ npm test
 | File | Việc |
 |---|---|
 | `web/js/ket.js` | Vòng lặp, tám chỗ kẹt, nguồn nghiên cứu |
-| `web/js/nhich.js` | Việc nhỏ theo mức pin, sổ nhích |
+| `web/js/nhich.js` | Việc nhỏ theo mức pin, sổ nhích, việc đang làm dở |
 | `web/js/hinh.js` | Hình vẽ và căn phòng, dùng chung cho SVG và Canvas |
 | `web/js/anh.js` | Vẽ ảnh bằng Canvas |
 | `web/js/hieu-ung.js` | Pháo giấy, rung máy; tôn trọng “Giảm chuyển động” |
-| `web/js/an-toan.js` | Nhận ra câu nói về tự hại trong ô tự ghi; cùng danh sách từ với Chán Tết, Chán Việc, Chán Học |
+| `web/js/an-toan.js` | Nhận ra câu nói về tự hại trong ô tự ghi; danh sách từ rộng hơn bản ở Chán Đú, Chán Tết, Chán Việc, Chán Học |
 | `web/js/app.js` | Giao diện |
 
 ## Góp nội dung
